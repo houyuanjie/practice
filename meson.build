@@ -6,6 +6,9 @@ project(
     default_options: ['warning_level=3'],
 )
 
+cc = meson.get_compiler('c')
+m_dep = cc.find_library('m', required: false)
+
 # 添加练习代码
 executable('p1', 'p1.c')
 executable('p2', 'p2.c')
@@ -41,3 +44,6 @@ executable('p31', 'p31.c')
 executable('p32', 'p32.c')
 executable('p33', 'p33.c')
 executable('p34', 'p34.c')
+executable('p35', 'p35.c')
+executable('p36', 'p36.c', dependencies: [m_dep])
+executable('p37', 'p37.c')

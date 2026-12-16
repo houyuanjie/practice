@@ -11,15 +11,17 @@ void printLongestWord(char *str)
         int lenOfWord = 0;
 
         // 1：单词模式
-        // 0：其它字符
+        // 0：其它字符模式
         int mode = 0;
 
         // 当前单词的长度
         int currLenOfWord = 0;
 
         char c;
-        for (int p = 0; (c = str[p]) != '\0'; p++)
+        for (int p = 0;; p++)
         {
+                c = str[p];
+
                 if (('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z'))
                 {
                         if (mode)
@@ -32,7 +34,7 @@ void printLongestWord(char *str)
                                 mode = 1;
                         }
                 }
-                else
+                else // 其它字符
                 {
                         if (mode)
                         {
@@ -51,6 +53,12 @@ void printLongestWord(char *str)
                         {
                                 // NOOP
                         }
+                }
+
+                // 退出条件
+                if (c == '\0')
+                {
+                        break;
                 }
         }
 

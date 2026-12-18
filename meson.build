@@ -55,3 +55,5 @@ executable('p42', 'p42.c')
 executable('p43', 'p43.c')
 executable('p44', 'p44.c')
 executable('p45', 'p45.c', dependencies: [m_dep])
+
+executable('file1', 'file1.c')
